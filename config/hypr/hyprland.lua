@@ -222,21 +222,11 @@ hl.config({
 	},
 })
 
--- Touchpad Gestures (3-finger horizontal swipe wraps first <-> last available workspace on monitor)
+-- 1:1 Touchpad Gestures
 hl.gesture({
 	fingers = 3,
-	direction = "right",
-	action = function()
-		hl.dispatch(hl.dsp.focus({ workspace = "m-1" }))
-	end,
-})
-
-hl.gesture({
-	fingers = 3,
-	direction = "left",
-	action = function()
-		hl.dispatch(hl.dsp.focus({ workspace = "m+1" }))
-	end,
+	direction = "horizontal",
+	action = "workspace",
 })
 
 hl.gesture({
