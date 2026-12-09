@@ -186,6 +186,7 @@ hl.config({
 	},
 	cursor = {
 		no_hardware_cursors = true,
+		zoom_disable_aa = true,
 	},
 })
 
@@ -210,7 +211,7 @@ hl.config({
 
 		touchpad = {
 			natural_scroll = true,
-			scroll_factor = 3.5, -- Smoother, fine-grained two-finger scroll
+			scroll_factor = 0.4, -- Smoother, fine-grained two-finger scroll
 			clickfinger_behavior = true, -- 1/2/3-finger press = Left/Right/Middle click anywhere
 			tap_to_click = true,
 			tap_and_drag = true,
@@ -221,11 +222,21 @@ hl.config({
 	},
 })
 
--- 1:1 Touchpad Gestures
+-- Touchpad Gestures (3-finger horizontal swipe wraps first <-> last available workspace on monitor)
 hl.gesture({
 	fingers = 3,
-	direction = "horizontal",
-	action = "workspace",
+	direction = "right",
+	action = function()
+		hl.dispatch(hl.dsp.focus({ workspace = "m-1" }))
+	end,
+})
+
+hl.gesture({
+	fingers = 3,
+	direction = "left",
+	action = function()
+		hl.dispatch(hl.dsp.focus({ workspace = "m+1" }))
+	end,
 })
 
 hl.gesture({
@@ -403,4 +414,18 @@ hl.window_rule({
 	match = { class = "hyprland-run" },
 	move = "20 monitor_h-120",
 	float = true,
+})
+
+hl.window_rule({
+	name = "gridcraft-scroll",
+	match = { class = "^(ai\\.storyteller\\.)?gridcraft(\\.nightly)?$" },
+	scroll_touchpad = 2.0,
+	scroll_mouse = 2.0,
+})
+
+hl.window_rule({
+	name = "pdfcraft-scroll",
+	match = { class = "^(ai\\.storyteller\\.)?pdfcraft(\\.nightly)?$" },
+	scroll_touchpad = 5.0,
+	scroll_mouse = 2.0,
 })
