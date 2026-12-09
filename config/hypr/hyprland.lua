@@ -41,7 +41,7 @@ end)
 ---- PLUGINS ----
 -----------------
 
-pcall(hl.plugin.load, os.getenv("HOME") .. "/.local/share/hy3.so")
+pcall(hl.plugin.load, "/var/cache/hyprpm/" .. (os.getenv("USER") or "ataparlar") .. "/hy3/hy3.so")
 
 
 -------------------------------

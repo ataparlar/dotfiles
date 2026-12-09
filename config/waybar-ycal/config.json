@@ -3,7 +3,17 @@
   "calendar_today_split": "50/50",
   "task_panels_fill_rest": true,
   "task_panel_min_width": 260,
-  "visible_calendars": null,
+  "visible_calendars": [
+    "4f88f13b9d2e8fe26fd955018e89d0ce84b66fde8c322272b3b140c9543d63e4@group.calendar.google.com",
+    "ataparlars5@gmail.com",
+    "s13m02mk7corstkuku9emodslk@group.calendar.google.com",
+    "family07316926724711399008@group.calendar.google.com",
+    "d622c0be335aaa1689163ec24d5c54ae43e26a66e11b99dc569d9d7b11703bf8@group.calendar.google.com",
+    "gdrjege3qtpau7pao06u7e4k7k@group.calendar.google.com",
+    "ataparlar@lovus.tech",
+    "tr.turkish#holiday@group.v.calendar.google.com",
+    "lv1842ai1gfkvkqboqvoo4euavafdpcu@import.calendar.google.com"
+  ],
   "show_tasks_on_calendar": true,
   "_comment": "calendar_width: Width of left column in px (default 680). visible_calendars: List of enabled calendar IDs (null = sync with Google selected state). show_tasks_on_calendar: Display due tasks on calendar grid & agenda."
 }
