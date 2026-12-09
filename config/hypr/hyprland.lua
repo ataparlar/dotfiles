@@ -210,7 +210,7 @@ hl.config({
 
 		touchpad = {
 			natural_scroll = true,
-			scroll_factor = 0.35, -- Smoother, fine-grained two-finger scroll
+			scroll_factor = 3.5, -- Smoother, fine-grained two-finger scroll
 			clickfinger_behavior = true, -- 1/2/3-finger press = Left/Right/Middle click anywhere
 			tap_to_click = true,
 			tap_and_drag = true,
@@ -262,7 +262,7 @@ hl.gesture({
 hl.device({
 	name = "syna32cc:00-06cb:ce7d-touchpad",
 	accel_profile = "adaptive", -- macOS-like velocity curve (slow = precise, fast = flick)
-	sensitivity = 0.35, -- Previously 0.6; adjust between 0.35 and 0.6 to taste
+	sensitivity = 0.25, -- Previously 0.6; adjust between 0.35 and 0.6 to taste
 	natural_scroll = true,
 })
 

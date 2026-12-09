@@ -12,5 +12,3 @@ normal = { family = "MesloLGS NF", style = "Regular" }
 program = "/bin/zsh"
 args = ["--login"]
 
-[scrolling]
-multiplier=10
