@@ -245,8 +245,8 @@
     "custom/media": {
         "format": "󰎈",
         "tooltip": true,
-        "tooltip-format": "Media Controls",
-        "on-click": "playerctl play-pause"
+        "tooltip-format": "Media Player (click for card)",
+        "on-click": "/home/ataparlar/.config/waybar/scripts/media-popup.py"
     },
 
     "custom/media-prev": {
