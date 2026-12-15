@@ -152,6 +152,10 @@ window#waybar.hidden {
 #custom-gpu,
 #backlight,
 #idle_inhibitor,
+#custom-media,
+#custom-media-prev,
+#custom-media-play,
+#custom-media-next,
 #pulseaudio,
 #network,
 #bluetooth,
@@ -186,6 +190,10 @@ window#waybar.hidden {
 #memory:hover,
 #custom-gpu:hover,
 #backlight:hover,
+#custom-media:hover,
+#custom-media-prev:hover,
+#custom-media-play:hover,
+#custom-media-next:hover,
 #pulseaudio:hover,
 #network:hover,
 #bluetooth:hover,
@@ -230,6 +238,33 @@ window#waybar.hidden {
 
 #custom-gpu {
     color: #bda6d4;
+}
+
+#custom-media {
+    color: #94c9b2;
+    padding: 4px 8px;
+}
+
+#custom-media-prev,
+#custom-media-play,
+#custom-media-next {
+    color: #e6ece9;
+    padding: 4px 7px;
+}
+
+#custom-media:hover,
+#custom-media-prev:hover,
+#custom-media-play:hover,
+#custom-media-next:hover {
+    color: #ffffff;
+    border-color: rgba(148, 201, 178, 0.35);
+}
+
+#media:hover {
+    background: rgba(24, 30, 27, 0.95);
+    border-radius: 6px;
+    border: 1px solid rgba(148, 201, 178, 0.25);
+    padding: 0px 2px;
 }
 
 #custom-gpu.warning {
@@ -314,7 +349,9 @@ window#waybar.hidden {
     border-color: rgba(201, 127, 136, 0.45);
 }
 
-#custom-terminal {
+#custom-launcher,
+#custom-terminal,
+#custom-files {
     background: rgba(33, 40, 37, 0.85);
     border-radius: 6px;
     margin: 2px 4px 2px 0px;
@@ -325,7 +362,9 @@ window#waybar.hidden {
     transition: all 0.3s ease;
 }
 
-#custom-terminal:hover {
+#custom-launcher:hover,
+#custom-terminal:hover,
+#custom-files:hover {
     background: rgba(41, 50, 46, 0.92);
     border-color: rgba(255, 255, 255, 0.12);
     color: #88a8bd;

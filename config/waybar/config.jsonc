@@ -7,13 +7,15 @@
     "margin-left": 6,
     "margin-right": 6,
     "modules-left": [
+        "custom/launcher",
         "custom/terminal",
+        "custom/files",
         "ext/workspaces",
         "hyprland/submap",
         "hyprland/window"
     ],
     "modules-center": [
-        "custom/ycal"
+        "clock"
     ],
     "modules-right": [
         "disk",
@@ -23,6 +25,7 @@
         "custom/gpu",
         "idle_inhibitor",
         "backlight",
+        "group/media",
         "pulseaudio",
         "network",
         "bluetooth",
@@ -30,11 +33,25 @@
         "custom/power"
     ],
 
+    "custom/launcher": {
+        "format": "󰀻",
+        "tooltip": true,
+        "tooltip-format": "Launch App Selector",
+        "on-click": "rofi -show drun"
+    },
+
     "custom/terminal": {
         "format": "",
         "tooltip": true,
         "tooltip-format": "Launch Alacritty Terminal",
         "on-click": "alacritty"
+    },
+
+    "custom/files": {
+        "format": "󰉋",
+        "tooltip": true,
+        "tooltip-format": "Launch Thunar File Manager",
+        "on-click": "thunar"
     },
 
     "ext/workspaces": {
@@ -76,13 +93,6 @@
         "return-type": "json",
         "exec": "/home/ataparlar/.gemini/tmp/hypr/waybar-gcal.py",
         "interval": 600
-    },
-
-    "custom/ycal": {
-        "exec": "/home/ataparlar/.config/waybar-ycal/bar.py",
-        "on-click": "/home/ataparlar/.config/waybar-ycal/toggle.sh",
-        "interval": 60,
-        "return-type": "json"
     },
 
     "clock": {
@@ -215,6 +225,49 @@
         "format-plugged": "󰚥 {capacity}%",
         "format-alt": "{icon} {time}",
         "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    },
+
+    "group/media": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 250,
+            "children-class": "media-drawer",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/media",
+            "custom/media-prev",
+            "custom/media-play",
+            "custom/media-next"
+        ]
+    },
+
+    "custom/media": {
+        "format": "󰎈",
+        "tooltip": true,
+        "tooltip-format": "Media Controls",
+        "on-click": "playerctl play-pause"
+    },
+
+    "custom/media-prev": {
+        "format": "󰒮",
+        "tooltip": true,
+        "tooltip-format": "Previous Track",
+        "on-click": "playerctl previous"
+    },
+
+    "custom/media-play": {
+        "format": "󰐎",
+        "tooltip": true,
+        "tooltip-format": "Play / Pause",
+        "on-click": "playerctl play-pause"
+    },
+
+    "custom/media-next": {
+        "format": "󰒭",
+        "tooltip": true,
+        "tooltip-format": "Next Track",
+        "on-click": "playerctl next"
     },
 
     "custom/power": {

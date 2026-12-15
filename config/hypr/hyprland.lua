@@ -205,7 +205,7 @@ hl.config({
 		repeat_delay = 250,
 		repeat_rate = 75,
 
-		follow_mouse = 0,
+		follow_mouse = 1,
 		accel_profile = "adaptive",
 		sensitivity = 0.0,
 
@@ -232,6 +232,7 @@ hl.gesture({
 hl.gesture({
 	fingers = 2,
 	direction = "pinch",
+	mods="SUPER",
 	action = "cursor_zoom",
 	mode = "live",
 })
@@ -281,7 +282,7 @@ hl.bind(mainMod .. " + SHIFT + N", hl.dsp.workspace.move({ monitor = "l" }))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + C", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("wofi --show drun"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -show drun"))
 hl.bind(mainMod .. " + V", hl.plugin.hy3.make_group("opposite"))
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd("hyprlock"))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("killall waybar && hyprctl reload"))
@@ -313,11 +314,18 @@ for i = 1, 10 do
 end
 
 -- Workspaces 11 to 14
+-- local extra_workspaces = {
+-- 	{ key = "Insert", ws = 11 },
+-- 	{ key = "Home", ws = 12 },
+-- 	{ key = "Delete", ws = 13 },
+-- 	{ key = "End", ws = 14 },
+-- }
+
 local extra_workspaces = {
-	{ key = "Insert", ws = 11 },
-	{ key = "Home", ws = 12 },
-	{ key = "Delete", ws = 13 },
-	{ key = "End", ws = 14 },
+	{ key = "Delete", ws = 11 },
+	{ key = "XF86Launch2", ws = 12 },
+	{ key = "XF86Calculator", ws = 13 },
+	{ key = "Insert", ws = 14 },
 }
 
 for _, entry in ipairs(extra_workspaces) do
@@ -418,4 +426,12 @@ hl.window_rule({
 	match = { class = "^(ai\\.storyteller\\.)?pdfcraft(\\.nightly)?$" },
 	scroll_touchpad = 5.0,
 	scroll_mouse = 2.0,
+})
+
+hl.layer_rule({
+	name = "rofi-launcher",
+	match = { namespace = "rofi" },
+	animation = "popin 85%",
+	blur = true,
+	ignore_alpha = 0.5,
 })
