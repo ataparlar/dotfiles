@@ -99,7 +99,8 @@
         "timezone": "Europe/Istanbul",
         "format": "{:%H:%M}",
         "format-alt": "{:%A, %B %d, %Y (%R)}",
-        "tooltip-format": "<tt>{calendar}</tt>",
+        "on-click": "/home/ataparlar/.config/waybar/scripts/calendar-popup.py",
+        "tooltip": false,
         "calendar": {
             "mode": "year",
             "mode-mon-col": 3,

@@ -44,16 +44,28 @@ pcall(hl.plugin.load, "/var/cache/hyprpm/" .. (os.getenv("USER") or "ataparlar")
 hl.config({
 	plugin = {
 		hyprexpo = {
-			dynamic_grid = 1, -- Resize grid dynamically to match active workspaces only
-			skip_empty = 1, -- Omit unused workspace IDs between active ones (e.g. 4–8)
-			fill_gaps = 0, -- Do not pad trailing grid cells with empty workspaces (a–f)
-			mru_sort = 0, -- Keep numerical workspace order (1, 2, 3, 9, 10, 11, 13)
-			show_workspace_names = 1, -- Display workspace ID badge on each tile
+			overview_mode = "grid",
+			dynamic_grid = 1,
+			skip_empty = 1,
+			fill_gaps = 0,
+			mru_sort = 0,
+			animate_entry = true,
+			gaps_in = 10,
+			gaps_out = 18,
+			bg_col = "rgb(141816)",
+			tile_rounding = 12,
+			tile_rounding_power = 2.0,
+			border_width = 2,
+			border_color_current = "rgba(94c9b2ee)",
+			border_color_focus = "rgba(94c9b2ff)",
+			border_color_hover = "rgba(ffffffaa)",
+			window_icon_enable = true,
+			show_workspace_names = 1,
 			label_pos = "top_right",
-			label_size = 36,
-			gaps_in = 8,
-			gaps_out = 12,
-			bg_col = "rgb(111111)",
+			label_size = 32,
+			label_bg_enable = true,
+			label_bg_rounding = 6,
+			label_scale_hover = 1.1,
 			workspace_method = "first 1",
 		},
 	},
